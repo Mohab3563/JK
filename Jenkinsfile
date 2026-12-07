@@ -6,7 +6,7 @@ pipeline {
         SMTP_PORT   = '587'
         EMAIL_FROM  = 'mohab3563@gmail.com'
         EMAIL_TO    = 'mohab3563@gmail.com'
-        EMAIL_PASS  = 'PASTE_YOUR_16_CHAR_APP_PASSWORD_HERE' // <--- PASTE YOUR 16-CHAR GMAIL APP PASSWORD HERE
+        EMAIL_PASS  = 'qzaq jaxy jeiv nugx' // <--- PASTE YOUR 16-CHAR GMAIL APP PASSWORD HERE
     }
 
     stages {
