@@ -7,7 +7,7 @@ pipeline {
         EMAIL_TO   = 'mohab3563@gmail.com'
         // Option A (Recommended): use a Jenkins Secret text credential ID
         EMAIL_PASS = credentials('qzaq jaxy jeiv nugx')
-        // Option B (Local test only): 'qzaq jaxy jeiv nugx' (keep single quotes!)
+        // Option B (Local test only): replace credentials(...) above with 'your16charapppassword'
     }
 
     stages {
@@ -20,55 +20,52 @@ pipeline {
 
     post {
         success {
-            node {
-                sh '''
-                curl -sS --url "$SMTP_URL" --ssl-reqd \
-                  --mail-from "$EMAIL_FROM" \
-                  --mail-rcpt "$EMAIL_TO" \
-                  --user "$EMAIL_FROM:$EMAIL_PASS" \
-                  -T - <<EOF
+            echo "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${env.BUILD_URL}"
+            sh '''
+            curl -sS --url "$SMTP_URL" --ssl-reqd \
+              --mail-from "$EMAIL_FROM" \
+              --mail-rcpt "$EMAIL_TO" \
+              --user "$EMAIL_FROM:$EMAIL_PASS" \
+              -T - <<EOF
 From: $EMAIL_FROM
 To: $EMAIL_TO
 Subject: SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}
 
 Build succeeded: ${BUILD_URL}
 EOF
-                '''
-            }
+            '''
         }
         failure {
-            node {
-                sh '''
-                curl -sS --url "$SMTP_URL" --ssl-reqd \
-                  --mail-from "$EMAIL_FROM" \
-                  --mail-rcpt "$EMAIL_TO" \
-                  --user "$EMAIL_FROM:$EMAIL_PASS" \
-                  -T - <<EOF
+            echo "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${env.BUILD_URL}console"
+            sh '''
+            curl -sS --url "$SMTP_URL" --ssl-reqd \
+              --mail-from "$EMAIL_FROM" \
+              --mail-rcpt "$EMAIL_TO" \
+              --user "$EMAIL_FROM:$EMAIL_PASS" \
+              -T - <<EOF
 From: $EMAIL_FROM
 To: $EMAIL_TO
 Subject: FAILED: ${JOB_NAME} #${BUILD_NUMBER}
 
 Build failed. Logs: ${BUILD_URL}console
 EOF
-                '''
-            }
+            '''
         }
         aborted {
-            node {
-                sh '''
-                curl -sS --url "$SMTP_URL" --ssl-reqd \
-                  --mail-from "$EMAIL_FROM" \
-                  --mail-rcpt "$EMAIL_TO" \
-                  --user "$EMAIL_FROM:$EMAIL_PASS" \
-                  -T - <<EOF
+            echo "ABORTED: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${env.BUILD_URL}console"
+            sh '''
+            curl -sS --url "$SMTP_URL" --ssl-reqd \
+              --mail-from "$EMAIL_FROM" \
+              --mail-rcpt "$EMAIL_TO" \
+              --user "$EMAIL_FROM:$EMAIL_PASS" \
+              -T - <<EOF
 From: $EMAIL_FROM
 To: $EMAIL_TO
 Subject: ABORTED: ${JOB_NAME} #${BUILD_NUMBER}
 
 Build aborted. Logs: ${BUILD_URL}console
 EOF
-                '''
-            }
+            '''
         }
         always {
             echo "Finished build #${env.BUILD_NUMBER} with status: ${currentBuild.currentResult}"
