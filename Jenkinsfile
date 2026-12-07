@@ -5,9 +5,7 @@ pipeline {
         SMTP_URL   = 'smtps://smtp.gmail.com:465'
         EMAIL_FROM = 'mohab3563@gmail.com'
         EMAIL_TO   = 'mohab3563@gmail.com'
-        // Option A (Recommended): use a Jenkins Secret text credential ID
-        EMAIL_PASS = credentials('qzaq jaxy jeiv nugx')
-        // Option B (Local test only): replace credentials(...) above with 'your16charapppassword'
+        EMAIL_PASS = 'rejm kmkx hakq nkxk'
     }
 
     stages {
